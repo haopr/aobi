@@ -13,11 +13,16 @@ body {
   overflow-x: hidden;
   color: var(--ink);
   font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  background: #a6d8ec url("aobibg.jpg") center / cover no-repeat fixed;
+  background-color: #a6d8ec;
+  background-image: url("aobibg.jpg");
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   transition: background-image .45s ease;
 }
 body.is-home-ready {
-  background-image: url("aobibg-island.png");
+  background-image: url("aobiisland.jpg");
 }
 body::before {
   content: "";
@@ -42,9 +47,14 @@ a { color: inherit; text-decoration: none; }
 }
 .topbar { display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; }
-.brand img { width: clamp(180px, 31vw, 296px); height: auto; object-fit: contain; transition: opacity .35s ease; }
-body.is-home-ready .brand img { width: clamp(200px, 34vw, 360px); }
-.copyright-popover { position: relative; z-index: 20; }
+.brand img { width: clamp(180px, 31vw, 296px); height: auto; object-fit: contain; transition: width .35s ease, opacity .35s ease; }
+body.is-home-ready .brand img { width: clamp(110px, 18vw, 168px); }
+.copyright-popover {
+  position: fixed;
+  z-index: 20;
+  top: 22px;
+  right: calc((100vw - min(1120px, 100vw - 48px)) / 2);
+}
 .copyright-help {
   display: grid;
   place-items: center;
@@ -205,7 +215,8 @@ h1 { margin: 0; color: #285d78; font-size: clamp(40px, 6vw, 70px); line-height: 
 .tab-button-long { width: clamp(98px, 12.5vw, 140px); background-image: url("aobi-tab-lbtn.svg"); }
 
 @media (max-width: 700px) {
-  body { overflow-y: auto; background-attachment: scroll; }
+  body { overflow-y: auto; background-attachment: scroll; background-position: center bottom; }
+  .copyright-popover { top: 14px; right: calc((100vw - min(100vw - 28px, 520px)) / 2); }
   .page { width: min(100% - 28px, 520px); padding: 14px 0 0; }
   main { margin: 3vh auto 5vh; }
   .dialog { width: min(410px, 100%); }

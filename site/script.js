@@ -14,7 +14,7 @@ const showSpeech = (message) => {
 const dismissWelcome = () => {
   dialog.classList.add("is-dismissed");
   document.body.classList.add("is-home-ready");
-  brandLogo.src = "aobi-logo.png";
+  brandLogo.src = "logo-2.svg";
   dialog.addEventListener(
     "transitionend",
     () => {

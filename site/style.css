@@ -47,8 +47,14 @@ a { color: inherit; text-decoration: none; }
 }
 .topbar { display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; }
-.brand img { width: clamp(180px, 31vw, 296px); height: auto; object-fit: contain; transition: width .35s ease, opacity .35s ease; }
-body.is-home-ready .brand img { width: clamp(110px, 18vw, 168px); }
+.brand img {
+  width: clamp(180px, 31vw, 296px);
+  height: auto;
+  object-fit: contain;
+  transition: width .35s ease, opacity .35s ease, transform .16s ease;
+}
+body.is-home-ready .brand img { width: clamp(200px, 22vw, 290px); }
+body.is-home-ready .brand:hover img { transform: scale(1.06); }
 .copyright-popover {
   position: fixed;
   z-index: 20;

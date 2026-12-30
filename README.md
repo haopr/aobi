@@ -3,12 +3,13 @@
 欢迎回家。这里由玩家共同维护，用来永久保存有关奥比岛的一切。
 
 **打开仓库：** [https://haopr.github.io/aobi/](https://haopr.github.io/aobi/)
+**官方首页：** [唯一入口](https://btoai.com/aobick)
 
 ## 仓库里有什么
 
 - **奥比岛 Wiki**：奥比岛老场景、NPC、大事件和图鉴等
-- **图书馆二楼**：音乐、动画和周边，即将开放
-- **监控室**：跟踪奥比岛实时资讯，即将开放
+- **图书馆二楼**：即将开放
+- **监控室**：即将开放
 
 Wiki 入口：[https://haopr.github.io/aobi/wiki/](https://haopr.github.io/aobi/wiki/)
 

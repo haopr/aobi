@@ -1,4 +1,5 @@
-const TOPTHINK_HOST = /https?:\/\/9421dwl2gb\.k\.topthink\.com\/@aobi\//g;
+// 只改写 Markdown 链接目标，保留 <https://...> 这类指向旧站的外链
+const TOPTHINK_HOST = /(\]\(\s*<?|url=")https?:\/\/9421dwl2gb\.k\.topthink\.com\/@aobi\//g;
 
 function extractBvid(url) {
   const match = String(url).match(/BV[0-9A-Za-z]+/);
@@ -63,7 +64,9 @@ function isolateAlerts(markdown) {
 
 function before(markdown) {
   let result = String(markdown || "");
-  result = result.replace(TOPTHINK_HOST, "");
+  result = result.replace(TOPTHINK_HOST, "$1");
+  // HonKit 会把含 @ 的 <https://...> 误判成邮件链接
+  result = result.replace(/(^|[^\]])<(https?:\/\/[^\s<>]*@[^\s<>]*)>/g, "$1[$2]($2)");
   result = convertBilibili(result);
   result = convertLinkCards(result);
   result = convertImageSizes(result);

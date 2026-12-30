@@ -43,8 +43,11 @@
       </section>
 
       <section class="preview-pane">
-        <div class="preview-toolbar">预览</div>
-        <article id="preview" class="preview"></article>
+        <div class="preview-toolbar">
+          <span>真实预览，可直接修改</span>
+          <span class="hint">点文字、表格即可编辑</span>
+        </div>
+        <article id="preview" class="preview" contenteditable="true" spellcheck="false"></article>
       </section>
     </main>
 
@@ -79,6 +82,7 @@
       </div>
     </dialog>
 
+    <script src="html-to-md.js"></script>
     <script src="admin.js"></script>
   </body>
 </html>

@@ -119,14 +119,16 @@ function todayStamp() {
 
 function touchModified(markdown) {
   const stamp = todayStamp();
-  if (/本页最后修改时间：\d{8}/.test(markdown)) {
-    return markdown.replace(/本页最后修改时间：\d{8}/g, `本页最后修改时间：${stamp}`);
+  if (/本页最后(修改|更新)时间：\d{8}/.test(markdown)) {
+    return markdown.replace(/本页最后(修改|更新)时间：\d{8}/g, `本页最后$1时间：${stamp}`);
   }
   return `${markdown.replace(/\s*$/, "")}\n\n--: 本页最后修改时间：${stamp}\n`;
 }
 
 function rewritePreviewHtml(html) {
-  return html.replace(/(src|href)="\.topwrite\/assets\//g, '$1="/wiki-assets/');
+  return html.replace(/(src|href)="\.topwrite\/assets\/([^"]+)"/g, (_, attr, name) => {
+    return `${attr}="/wiki-assets/${encodeURIComponent(name)}"`;
+  });
 }
 
 async function handleApi(req, res, url) {

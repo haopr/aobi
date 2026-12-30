@@ -46,7 +46,7 @@ button:hover, .upload:hover { filter: brightness(0.98); }
 
 .layout {
   display: grid;
-  grid-template-columns: 260px minmax(320px, 1fr) minmax(320px, 1fr);
+  grid-template-columns: 240px minmax(280px, 0.9fr) minmax(380px, 1.2fr);
   height: calc(100% - 78px);
 }
 .sidebar, .editor-pane, .preview-pane {
@@ -102,14 +102,18 @@ input, select, textarea {
   line-height: 1.7;
 }
 .preview-pane { border-left: 1px solid var(--line); background: var(--paper); }
+.preview-toolbar .hint { color: var(--muted); font-size: 12px; font-weight: 400; }
 .preview {
   overflow: auto;
   padding: 18px 20px 40px;
   line-height: 1.8;
+  outline: none;
 }
-.preview img { max-width: 100%; height: auto; border-radius: 6px; }
-.preview table { width: 100%; border-collapse: collapse; }
-.preview th, .preview td { border: 1px solid var(--line); padding: 6px 8px; }
+.preview:focus { box-shadow: inset 0 0 0 2px rgba(47, 125, 58, 0.18); }
+.preview img { max-width: 100%; height: auto; border-radius: 6px; vertical-align: middle; }
+.preview table { display: table; width: 100%; border-collapse: collapse; margin: 0.6em 0; }
+.preview th, .preview td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+.preview td img, .preview th img { display: inline-block; margin: 2px 4px 2px 0; }
 .preview .tt-center { text-align: center; }
 .preview .tt-right { text-align: right; color: #8a7a64; font-size: 13px; }
 .preview .tt-alert { margin: 1em 0; padding: 12px 14px; border-radius: 8px; border-left: 4px solid #ccc; background: #f7f7f7; }
@@ -148,5 +152,5 @@ dialog::backdrop { background: rgba(40, 30, 16, 0.35); }
 
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 220px 1fr; }
-  .preview-pane { display: none; }
+  .editor-pane { display: none; }
 }

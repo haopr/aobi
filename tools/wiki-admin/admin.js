@@ -4,6 +4,8 @@ const state = {
   currentTitle: "",
   dirty: false,
   previewTimer: 0,
+  syncTimer: 0,
+  syncingFromPreview: false,
 };
 
 const els = {
@@ -104,10 +106,26 @@ async function renderPreview() {
 }
 
 function schedulePreview() {
+  if (state.syncingFromPreview) {
+    return;
+  }
   clearTimeout(state.previewTimer);
   state.previewTimer = setTimeout(() => {
     renderPreview().catch((error) => setStatus(error.message));
   }, 180);
+}
+
+function syncPreviewToMarkdown() {
+  if (!state.currentFile) {
+    return;
+  }
+  state.syncingFromPreview = true;
+  els.editor.value = htmlToMarkdown(els.preview);
+  setDirty(true);
+  clearTimeout(state.syncTimer);
+  state.syncTimer = setTimeout(() => {
+    state.syncingFromPreview = false;
+  }, 200);
 }
 
 async function openPage(file) {
@@ -166,6 +184,13 @@ els.search.addEventListener("input", renderTree);
 els.editor.addEventListener("input", () => {
   setDirty(true);
   schedulePreview();
+});
+els.preview.addEventListener("input", syncPreviewToMarkdown);
+els.preview.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (link) {
+    event.preventDefault();
+  }
 });
 els.saveBtn.addEventListener("click", () => savePage().catch((error) => setStatus(error.message)));
 els.newPageBtn.addEventListener("click", () => els.newPageDialog.showModal());
@@ -237,6 +262,7 @@ els.assetGrid.addEventListener("click", (event) => {
   }
   insertText(`\n![](.topwrite/assets/${card.dataset.name})\n`);
   els.assetDialog.close();
+  renderPreview().catch((error) => setStatus(error.message));
 });
 
 els.assetUpload.addEventListener("change", async () => {
@@ -258,6 +284,7 @@ els.assetUpload.addEventListener("change", async () => {
   els.assetDialog.close();
   setStatus(`已上传 ${data.name}`);
   els.assetUpload.value = "";
+  renderPreview().catch((error) => setStatus(error.message));
 });
 
 window.addEventListener("keydown", (event) => {

@@ -4,8 +4,3 @@ _book/
 .DS_Store
 *.log
 wiki/assets
-
-# 本地 Wiki 管理台
-/tools/wiki-admin/
-/scripts/wiki-admin.mjs
-/scripts/wiki-markdown.mjs

@@ -1,7 +1,7 @@
 {
   "name": "aobi-warehouse",
   "private": true,
-  "description": "奥比岛仓库 — 玩家共同维护的奥比岛资料站",
+  "description": "奥比岛仓库 — 玩家共同维护的奥比岛Wiki",
   "scripts": {
     "prepare:wiki": "node scripts/prepare.mjs",
     "predev": "node scripts/prepare.mjs",

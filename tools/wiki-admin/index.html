@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wiki 管理台 · 奥比岛仓库</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">本地管理</p>
+        <h1>奥比岛仓库 Wiki</h1>
+      </div>
+      <div class="top-actions">
+        <span id="status" class="status">准备就绪</span>
+        <button type="button" id="saveBtn" class="primary">保存页面</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="side-head">
+          <input id="searchInput" type="search" placeholder="搜索页面" />
+          <button type="button" id="newPageBtn">新建页面</button>
+        </div>
+        <nav id="pageTree" class="page-tree" aria-label="Wiki 目录"></nav>
+      </aside>
+
+      <section class="editor-pane">
+        <div class="editor-toolbar">
+          <strong id="currentTitle">请选择页面</strong>
+          <div class="insert-actions">
+            <button type="button" data-insert="image">插入图片</button>
+            <button type="button" data-insert="alert">提示框</button>
+            <button type="button" data-insert="bilibili">B站视频</button>
+            <button type="button" data-insert="link">链接卡片</button>
+            <button type="button" data-insert="center">居中</button>
+            <button type="button" id="deletePageBtn" class="danger">删除页面</button>
+          </div>
+        </div>
+        <textarea id="editor" spellcheck="false" placeholder="从左侧选择一篇 Wiki 开始编辑"></textarea>
+      </section>
+
+      <section class="preview-pane">
+        <div class="preview-toolbar">预览</div>
+        <article id="preview" class="preview"></article>
+      </section>
+    </main>
+
+    <dialog id="newPageDialog">
+      <form method="dialog" id="newPageForm">
+        <h2>新建 Wiki 页面</h2>
+        <label>标题<input name="title" required /></label>
+        <label>文件名<input name="file" placeholder="例如 新场景.md" /></label>
+        <label>放到栏目
+          <select name="section" id="sectionSelect"></select>
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" type="submit">取消</button>
+          <button value="ok" class="primary">创建</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="assetDialog">
+      <div class="asset-dialog">
+        <div class="asset-head">
+          <h2>仓库图片</h2>
+          <label class="upload">
+            上传图片
+            <input id="assetUpload" type="file" accept="image/*" />
+          </label>
+        </div>
+        <div id="assetGrid" class="asset-grid"></div>
+        <form method="dialog" class="dialog-actions">
+          <button value="cancel">关闭</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

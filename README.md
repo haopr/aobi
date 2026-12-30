@@ -12,6 +12,16 @@
 
 Wiki 入口：[https://haopr.github.io/aobi/wiki/](https://haopr.github.io/aobi/wiki/)
 
+## 本地编辑 Wiki
+
+在项目目录运行：
+
+```bash
+npm run wiki:admin
+```
+
+浏览器会打开本地管理台。可以搜索和编辑页面、新建或删除页面、上传图片，并即时预览。保存后内容会写进 `wiki/` 目录。
+
 ## 给小奥比的说明
 
 仓库中的内容来自互联网公开信息，欢迎阅读、回忆和分享。如果要二次创作，请注明「素材来自《奥比岛仓库》」。

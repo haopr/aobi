@@ -8,7 +8,8 @@
     "dev": "honkit serve .",
     "prebuild": "node scripts/prepare.mjs",
     "build": "honkit build . dist/wiki && node scripts/copy-home.mjs",
-    "preview": "npm run build && npx --yes serve dist"
+    "preview": "npm run build && npx --yes serve dist",
+    "wiki:admin": "node scripts/wiki-admin.mjs"
   },
   "devDependencies": {
     "honkit": "^6.1.4",
